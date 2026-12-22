@@ -1,0 +1,62 @@
+# research-os · 科研 + 产品流水线
+
+> 把「挖理论 → 找局限 → 造猜想 → 做实验 → 立项目 → 出产品 → 回流」固化成可复用仓库流程。
+> 版本 v1.0 · 2026-12-22 · 第一个落地项目：[`flow-topological-storage`](https://github.com/YIMENGLAOSHI/flow-topological-storage)
+
+## 为什么需要它
+
+账号里已经有成熟的单点纪律：`garden-stage-gate` 管预注册与阶段门，`garden-feasibility/scouting` 管尽调与三门，`scholar-ip-kit` 管前置检索，`evidence-schema` 管证据口径，`conformance-kit` 管标准即代码。但它们彼此不连，而且**没人把理论的局限主动转成新项目的猜想**。
+
+`research-os` 把这些纪律串成一条流水线，并补上缺失的 S2（局限转猜想）和 S9（回流与涌现）。
+
+## 流水线一眼看懂
+
+```
+S0 灵感采集  → S1 理论锚定 → S2 局限转猜想 → S3 田忌赛马定位
+     → S4 立项四门 → S5 预注册 → S6 零硬件验证 → S7 外协实验
+     → S8 产品化 → S9 回流与涌现
+```
+
+完整规则见 [`METHOD.md`](METHOD.md)。
+
+## 目录
+
+| 路径 | 作用 |
+|---|---|
+| `METHOD.md` | 主流程：十步、四门、五态、判据与止损线 |
+| `TOE-MAPPING.md` | TOE 概念 → 流程操作；含可直接转猜想的局限清单 |
+| `CONJECTURES.md` | 猜想登记册（人类可读） |
+| `conjectures/registry.yaml` | 猜想登记册（机器可读，单一事实源） |
+| `CONJECTURES.generated.md` | 生成式索引，**不手改** |
+| `inspiration/` | S0 灵感池规则 |
+| `templates/` | 猜想卡、单页立项书、预注册、阶段门评审、证伪报告 |
+| `ledger/` | append-only 决策台账 |
+| `tools/gen_index.py` | 零依赖索引生成器 |
+
+## 快速开始
+
+```bash
+# 1. 校验生成索引是否最新
+python3 tools/gen_index.py --check
+
+# 2. 新增灵感 → 用 templates/猜想卡模板.md 填卡 → 追加 registry.yaml
+
+# 3. 重新生成索引
+python3 tools/gen_index.py
+```
+
+## 三条不可破的纪律
+
+1. **先预注册，再看结果**；失败数据不删，失败报告要发。
+2. **结构类比不是数学推导**；TOE 的 `137` 是占位定义，不得当前提。
+3. **不申请、不持有专利权益**；专利文档只是无偿公开模板。
+
+## 与生态的关系
+
+- 上游：`TOE-SYLVA`（机制与局限）、`garden-feasibility`（尽调方法）、`evidence-schema`（证据口径）、`scholar-ip-kit`（前置检索）。
+- 下游：`flow-topological-storage`（第一个项目），后续项目由 S9 涌现。
+- 门户：`yimeng2026`（索引与关系规范）。
+
+## 边界
+
+本仓库不判断科学真伪，只规范「如何把主张、证据、判定记成可复核的记录」。不构成法律意见；「未检索到」不等于「不存在」。

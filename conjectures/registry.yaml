@@ -1,0 +1,71 @@
+version: 1
+updated_at: 2026-12-22
+note: 表体由 tools/gen_index.py 生成/校验，不手工改生成的表格；新增猜想请新建条目后重跑脚本。
+
+conjectures:
+  - id: C-001
+    title: 谱指纹可唯一标识连接图
+    source_repo: TOE-SYLVA
+    source_path: framework/07_applications.md
+    source_note: 初稿、关联链接失效；信息在全局拓扑结构属推测路线图
+    mechanism: 图拉普拉斯谱 + 整数拓扑不变量
+    relation_type: STRUCTURAL_ANALOGY
+    statement: 存在一组连接图，其谱指纹（辅以第二指纹）可唯一标识信息字，且局域删除顶点不改变判定
+    falsifier: 叠加第二指纹后碰撞率 > 1%，或单顶点删除保持率 < 50%
+    if_true_product: 物理不可克隆标识 / 防篡改证明 / 可运输密钥
+    status: OPEN
+    project: flow-topological-storage
+    registered_at: 2026-12-22
+
+  - id: C-002
+    title: 占位公理可清偿为定理
+    source_repo: TOE-SYLVA
+    source_path: DEVELOPMENT_DIRECTIONS.md
+    mechanism: 定义性扩展降级为定义+定理
+    relation_type: DERIVATION_CANDIDATE
+    statement: 占位公理中至少 20-30 条可在不新增公理前提下改写为定理
+    falsifier: 可清偿数 < 5 条，或清偿需引入新公理
+    if_true_product: 公理债务仪表盘（开放工具）
+    status: OPEN
+    project: null
+    registered_at: 2026-12-22
+
+  - id: C-003
+    title: 主张—证明双向可追图谱
+    source_repo: TOE-SYLVA
+    source_path: DEVELOPMENT_DIRECTIONS.md
+    mechanism: 结构化索引 + 稳定标识 + 生成式表体
+    relation_type: DERIVATION_CANDIDATE
+    statement: 静态解析可把物理主张绑定到证明模块，覆盖率 > 80%
+    falsifier: 覆盖率 < 50%，或无法稳定定位主张边界
+    if_true_product: 理论审计工具（复用 conformance-kit 回执模式）
+    status: OPEN
+    project: null
+    registered_at: 2026-12-22
+
+  - id: C-004
+    title: 拓扑层级由谱不变量决定
+    source_repo: TOE-SYLVA
+    source_path: papers/回应与评论/评论回复_陈西蒙斯拓扑因子137的辩护与文献指引.md
+    mechanism: 因果-陈映射 Phi: C -> (M_C,G_C,k_C)
+    relation_type: STRUCTURAL_ANALOGY
+    statement: 对某类因果网络 k_C 可由拉普拉斯谱的整数函数唯一确定
+    falsifier: 等价网络给出不同 k_C，或该函数在连续形变下不守恒
+    if_true_product: 理论侧贡献
+    hard_boundary: 不得作为任何项目前提；不得把 137 当推导结果
+    status: OPEN
+    project: null
+    registered_at: 2026-12-22
+
+  - id: C-005
+    title: 债务保留优于债务清零
+    source_repo: TOE-SYLVA
+    source_path: academic/SYLVA_METAMETAMETHODOLOGY.md
+    mechanism: 债务-创造对偶 / 拓扑缺陷方法论
+    relation_type: METAMETHODOLOGY
+    statement: 存在可判定阈值使保留部分未证猜想的项目产出高于全部清零后立项的项目
+    falsifier: 无法区分结构性债务与噪声，或保留组产出不高于清零组
+    if_true_product: 本流程自身的调度规则
+    status: OPEN
+    project: null
+    registered_at: 2026-12-22
