@@ -13,7 +13,8 @@ conjectures:
     statement: 存在一组连接图，其谱指纹（辅以第二指纹）可唯一标识信息字，且局域删除顶点不改变判定
     falsifier: 叠加第二指纹后碰撞率 > 1%，或单顶点删除保持率 < 50%
     if_true_product: 物理不可克隆标识 / 防篡改证明 / 可运输密钥
-    status: OPEN
+    status: PARTIALLY_REFUTED
+    result_note: 唯一性 SUPPORTED（n<=6 叠加度序列碰撞率 0）；精确谱抗抽取 REFUTED（1.45%）；简并 1 bit SUPPORTED（96.79%）。详见 flow-topological-storage/experiments/C1_谱唯一码本/RESULTS.md
     project: flow-topological-storage
     registered_at: 2026-12-22
 
@@ -66,6 +67,34 @@ conjectures:
     statement: 存在可判定阈值使保留部分未证猜想的项目产出高于全部清零后立项的项目
     falsifier: 无法区分结构性债务与噪声，或保留组产出不高于清零组
     if_true_product: 本流程自身的调度规则
+    status: OPEN
+    project: null
+    registered_at: 2026-12-22
+
+  - id: C-006
+    title: 鲁棒容量存在 1 比特天花板
+    source_repo: flow-topological-storage
+    source_path: experiments/C1_谱唯一码本/RESULTS.md
+    source_note: C-1b 发现的容量—鲁棒性相变，由 C-3 交叉验证
+    mechanism: 简并码本的容量—鲁棒性权衡
+    relation_type: EMPIRICAL
+    statement: 在 n=6 的 156 个非同构图、孤立顶点扰动模型下，任何候选全局不变量都无法把 2 比特符号保持率推到 50% 以上
+    falsifier: 任一合格不变量在 K=4、2 顶点丢失后保持率 >= 50%
+    if_true_product: 产品声明锁定为 1 比特单元，容量只能靠阵列寻址
+    status: SUPPORTED
+    project: flow-topological-storage
+    registered_at: 2026-12-22
+
+  - id: C-007
+    title: 加权连接图能否突破 2 比特
+    source_repo: flow-topological-storage
+    source_path: experiments/C3_不变量筛选/RESULTS.md
+    source_note: LAM2 在 K=4 得 0.3466，高于随机 0.25 但低于阈值 0.50；属 S9 涌现灵感
+    mechanism: 代数连通性对加权/非均匀边可能更敏感
+    relation_type: STRUCTURAL_ANALOGY
+    statement: 若允许加权边与 Rydberg 阻塞半径非均匀，LAM2 类不变量的 2 比特保持率可越过 50%
+    falsifier: 在扩展图模型下 K=4 保持率仍 < 50%，或加权边无法在实验平台实现
+    if_true_product: 2 比特单元协议升级（FTS-PROTO-0.2）
     status: OPEN
     project: null
     registered_at: 2026-12-22

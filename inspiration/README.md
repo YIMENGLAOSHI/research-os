@@ -31,3 +31,34 @@
 2. 「未找到」写成「截至 YYYY-MM-DD 在 X 库以 Y 检索式未检索到」。
 3. 写不出「如果 X 则 Y」的条目标 `IDEA_ONLY`，不进 S1。
 4. 每条被提升的灵感必须指向一个 S1 输出（机制链文件）。
+
+## 已登记条目（追加，不覆盖）
+
+```yaml
+- id: I-002
+  date: 2026-12-22
+  source_type: EXPERIMENT_BUILDING_BLOCK
+  source: flow-topological-storage/experiments/C1_谱唯一码本/RESULTS.md
+  claim: 如果原子连接图可物理实现，则谱指纹可作为可随载体运输的标识
+  evidence_grade: E4（经典数值，非物理平台）
+  verdict: PROMOTE_TO_S1
+  note: 已落地为 flow-topological-storage 项目；唯一性通过、抗抽取证伪
+
+- id: I-003
+  date: 2026-12-22
+  source_type: EXPERIMENT_BUILDING_BLOCK
+  source: flow-topological-storage/experiments/C3_不变量筛选/RESULTS.md
+  claim: 如果加权边使代数连通性更鲁棒，则 2 比特单元可能突破 50% 保持率
+  evidence_grade: E4（经典值为 0.3466，高于随机 0.25 但低于阈值）
+  verdict: PROMOTE_TO_S1
+  note: 已登记为 C-007，未立项；不得把高于随机写成成立
+
+- id: I-004
+  date: 2026-12-22
+  source_type: REPO_ISSUE
+  source: flow-topological-storage/experiments/C1_谱唯一码本/RESULTS.md §5
+  claim: 如果容量—鲁棒性相变可复用为通用评估器，则能做开放工具而非介质产品
+  evidence_grade: E4
+  verdict: PROMOTE_TO_S1
+  note: 已沉淀为 L1 工具 tools/fts.py 与 FTS-PROTO-0.1
+```
