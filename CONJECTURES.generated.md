@@ -1,7 +1,7 @@
 # 猜想登记索引（自动生成）
 
 > 本文件由 `tools/gen_index.py` 生成，**不要手改**。
-> 源文件：`conjectures/registry.yaml` · SHA-256 `d906948f60a9742249fad9a3f1f61ccdfd251a95ec22b52e59d0b4350fb534b9`
+> 源文件：`conjectures/registry.yaml` · SHA-256 `084943637ac9208787e007e00b2b0e7202ba265370b138a68bc7953b8b9fcb88`
 
 | ID | 标题 | 关系类型 | 状态 | 项目 | 证伪条件 |
 |---|---|---|---|---|---|
@@ -12,7 +12,8 @@
 | C-003 | 主张—证明双向可追图谱 | DERIVATION_CANDIDATE | OPEN | null | 覆盖率 < 50%，或无法稳定定位主张边界 |
 | C-004 | 拓扑层级由谱不变量决定 | STRUCTURAL_ANALOGY | OPEN | null | 等价网络给出不同 k_C，或该函数在连续形变下不守恒 |
 | C-005 | 债务保留优于债务清零 | METAMETHODOLOGY | OPEN | null | 无法区分结构性债务与噪声，或保留组产出不高于清零组 |
-| C-006 | 鲁棒容量存在 1 比特天花板 | EMPIRICAL | CORRECTED | flow-topological-storage | 任一合格不变量在 K=4、2 顶点丢失后保持率 >= 50% |
+| C-006 | 鲁棒容量存在 1 比特天花板 | EMPIRICAL | REFUTED | flow-topological-storage | 任一合格不变量在 K=4、2 顶点丢失后保持率 >= 50% |
+| C-010 | 鲁棒容量-丢失率相图由代数连通性决定 | EMPIRICAL | SUPPORTED | flow-topological-storage | 在 n>=8 或真实原子平台上，lambda2 平衡码本 K=4 单顶点丢失保持率 < 0.50 |
 | C-007 | 加权连接图能否突破 2 比特 | STRUCTURAL_ANALOGY | PARTIALLY_REFUTED | flow-topological-storage | 在扩展图模型下 K=4 保持率仍 < 50%，或加权边无法在实验平台实现 |
 
-共 9 条猜想。
+共 10 条猜想。

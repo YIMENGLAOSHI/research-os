@@ -109,8 +109,23 @@ conjectures:
     statement: 在 n=6 的 156 个非同构图、孤立顶点扰动模型下，任何候选全局不变量都无法把 2 比特符号保持率推到 50% 以上
     falsifier: 任一合格不变量在 K=4、2 顶点丢失后保持率 >= 50%
     if_true_product: 产品声明锁定为 1 比特单元，容量只能靠阵列寻址
-    status: CORRECTED
-    result_note: C-4/C-8 在 n=6/7/8、全图/单位圆盘几何图、平衡码本下复核后，1 比特上限声明本身被降级——连 1 比特抗顶点丢失都不成立；C-3 的「2 比特失败」数值未变但不再支持「1 比特可靠」的推论。
+    status: REFUTED
+    result_note: C-9c（标准方法，graph atlas n<=7 全穷举）推翻：教科书不变量 FIEDLER(lambda2) 与 TRANSITIVITY 的严格平衡码本在单顶点丢失下 K=4 保持率 0.6300/0.5913（n=7，净增益 +0.38，CI 下界 > 基线），K=2 保持率 0.77-0.80。天花板是 C-7 MOM 力矩向量不变量的伪影。仍成立的部分：双顶点丢失（29%）下 2 比特失败（最佳 0.4856），1 比特成立（0.7314）。详见 flow-topological-storage/experiments/C9_标准方法极限/RESULTS.md
+    project: flow-topological-storage
+    registered_at: 2026-12-22
+    updated_at: 2026-12-22
+
+  - id: C-010
+    title: 鲁棒容量-丢失率相图由代数连通性决定
+    source_repo: flow-topological-storage
+    source_path: experiments/C9_标准方法极限/RESULTS.md
+    source_note: C-9c 标准不变量矩阵在 atlas n=6/7 全穷举上的相图
+    mechanism: lambda2(L)（Fiedler 代数连通性）对单点扰动的稳定性 + 秩分位平衡码本
+    relation_type: EMPIRICAL
+    statement: 经典图模型下存在可复现的容量-丢失率相图：≤14% 顶点丢失可稳定解码 2 比特（0.63），29% 丢失降级 1 比特（0.73），边删除情形 2 比特可达 0.71（lambda_max）；n=6 与 n=7 结论同型
+    falsifier: 在 n>=8 或真实原子平台上，lambda2 平衡码本 K=4 单顶点丢失保持率 < 0.50
+    if_true_product: FTS-PROTO-0.3 容量分级声明（P2=2bit@≤14% / P1=1bit@≤33%）
+    status: SUPPORTED
     project: flow-topological-storage
     registered_at: 2026-12-22
 
