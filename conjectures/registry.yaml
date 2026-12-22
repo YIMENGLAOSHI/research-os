@@ -27,9 +27,25 @@ conjectures:
     statement: 占位公理中至少 20-30 条可在不新增公理前提下改写为定理
     falsifier: 可清偿数 < 5 条，或清偿需引入新公理
     if_true_product: 公理债务仪表盘（开放工具）
-    status: OPEN
-    project: null
+    status: PARTIALLY_SUPPORTED
+    project: axiom-debt-dashboard
     registered_at: 2026-12-22
+    updated_at: 2026-12-23
+    result_note: 样本级 SUPPORTED（axiom-debt-dashboard 30 条台账：15 条可清偿>=5 且 0 条需新公理；2 条 vacuous 负对照正确拒绝）。全库 478 条检验仍 OPEN；不得外推。
+
+  - id: C-011
+    title: 相图数值边界依赖码本构造
+    source_repo: degeneracy-phase-study
+    source_path: docs/RESULTS.md
+    source_note: H-U2 REFUTED 涌现：balanced vs kmeans 最大同格差 0.164
+    mechanism: 码本构造改变分位边界，从而移动容量-丢失率相变的数值位置
+    relation_type: EMPIRICAL
+    statement: 同一不变量在不同码本构造（平衡分位 vs kmeans）下的保持率边界可差 >0.15
+    falsifier: 同格 |Δ|<=0.15 全覆盖，或边界位置与码本无关
+    if_true_product: 协议与报告强制声明码本方法；跨方法禁止直接比大小
+    status: SUPPORTED
+    project: degeneracy-phase-study
+    registered_at: 2026-12-23
 
   - id: C-008
     title: 2 比特在单条边删除下存在弱信号
@@ -68,9 +84,11 @@ conjectures:
     statement: 静态解析可把物理主张绑定到证明模块，覆盖率 > 80%
     falsifier: 覆盖率 < 50%，或无法稳定定位主张边界
     if_true_product: 理论审计工具（复用 conformance-kit 回执模式）
-    status: OPEN
-    project: null
+    status: PARTIALLY_SUPPORTED
+    project: claim-proof-graph
     registered_at: 2026-12-22
+    updated_at: 2026-12-23
+    result_note: 样本级 SUPPORTED（claim-proof-graph 15 主张覆盖率 0.8667>0.80；主张边界 CLAIM- 前缀可定位；悬空 0；单向边 warning 1）。全库静态解析仍 OPEN；覆盖率只衡量可追溯性不判真值。
 
   - id: C-004
     title: 拓扑层级由谱不变量决定
@@ -128,6 +146,8 @@ conjectures:
     status: SUPPORTED
     project: flow-topological-storage
     registered_at: 2026-12-22
+    updated_at: 2026-12-23
+    result_note: 加固两路：degeneracy-phase-study（H-U3 SUPPORTED，LAM2 均值 0.609 为最优单不变量）；C-10 稀疏几何 n=12 d=0.25 LAM2 0.575>=0.5 使 n>=8 侧部分延续（适用域 EXTENDED），但 n=8/10 与 d=0.15 不过格——稀疏度是适用域参数；真实原子平台仍 EXTERNAL_NOT_RUN，falsifier 的平台侧未决。
 
   - id: C-007
     title: 加权连接图能否突破 2 比特

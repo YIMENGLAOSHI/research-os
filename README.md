@@ -54,7 +54,10 @@ python3 tools/gen_index.py
 ## 与生态的关系
 
 - 上游：`TOE-SYLVA`（机制与局限）、`garden-feasibility`（尽调方法）、`evidence-schema`（证据口径）、`scholar-ip-kit`（前置检索）。
-- 下游：`flow-topological-storage`（第一个项目），后续项目由 S9 涌现。
+- 下游：`flow-topological-storage`（第一个项目）；S9 涌现三仓（2026-12-23）：
+  [`axiom-debt-dashboard`](https://github.com/YIMENGLAOSHI/axiom-debt-dashboard)（C-002）、
+  [`claim-proof-graph`](https://github.com/YIMENGLAOSHI/claim-proof-graph)（C-003）、
+  [`degeneracy-phase-study`](https://github.com/YIMENGLAOSHI/degeneracy-phase-study)（C-010/C-011）。
 - 门户：`yimeng2026`（索引与关系规范）。
 
 ## 边界
