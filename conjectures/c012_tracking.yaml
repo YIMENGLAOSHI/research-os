@@ -1,0 +1,40 @@
+# c012_tracking — C-012 falsifier 跟踪台账
+# falsifier: 连续 3 个新 S9 项目的样本级判定在全量化后维持同向且偏差 < 10%
+# 记录规则: append-only; 每次 S9 全量化复核后追加一条; 字段见 schema
+# status: TRACKING (2026-12-23 建立)
+
+schema:
+  fields: [date, project, sample_verdict, full_verdict, direction, bias_pp, note]
+  direction: SAME（同向）/ FLIP（反转）/ NA（未全量化）
+  bias_pp: 全量值 - 样本值（百分点）；负值=样本高估
+
+records:
+  - date: 2026-12-23
+    project: axiom-debt-dashboard
+    sample_verdict: SUPPORTED（清偿率 50%）
+    full_verdict: SUPPORTED（清偿率 31.8%）
+    direction: SAME
+    bias_pp: -18.2
+    note: C-002；30 条便利样本 vs 349 条全量声明；同向下修，样本高估
+
+  - date: 2026-12-23
+    project: claim-proof-graph
+    sample_verdict: SUPPORTED（覆盖率 0.8667）
+    full_verdict: REFUTED（实证覆盖率 0.0051）
+    direction: FLIP
+    bias_pp: -86.2
+    note: C-003；15 条主张（优质区）vs 547,712 条全量；判定反转，最危险形态
+
+  - date: 2026-12-23
+    project: degeneracy-phase-study
+    sample_verdict: H-U3 SUPPORTED（LAM2 最优）
+    full_verdict: H-S3 REFUTED（kmeans 下 TRANS 反超）
+    direction: FLIP
+    bias_pp: NA
+    note: 排名翻转非覆盖率口径；LAM2 最优仅在平衡分位码本下成立，计入方向参考
+
+# falsifier 计数：需「连续 3 个新项目 SAME 且 |bias|<10pp」才 REFUTE C-012
+# 当前：0/3（已有 2 FLIP 1 SAME@-18.2pp）
+counters:
+  consecutive_same_within_10pp: 0
+  required_to_refute: 3
