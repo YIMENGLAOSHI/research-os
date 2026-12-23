@@ -27,11 +27,11 @@ conjectures:
     statement: 占位公理中至少 20-30 条可在不新增公理前提下改写为定理
     falsifier: 可清偿数 < 5 条，或清偿需引入新公理
     if_true_product: 公理债务仪表盘（开放工具）
-    status: PARTIALLY_SUPPORTED
+    status: SUPPORTED
     project: axiom-debt-dashboard
     registered_at: 2026-12-22
     updated_at: 2026-12-23
-    result_note: 样本级 SUPPORTED（axiom-debt-dashboard 30 条台账：15 条可清偿>=5 且 0 条需新公理；2 条 vacuous 负对照正确拒绝）。全库 478 条检验仍 OPEN；不得外推。
+    result_note: 全量级 SUPPORTED（axiom-debt-dashboard full_audit 349 条声明：111 条可清偿 31.8%>=5 且 0 条需新公理，与 Metamath 20-30% 同量级）。附带发现空心定理层 544,173 条（X : True := trivial，478 口径外更大债务）。样本级 50% 清偿率被全量修正为 31.8%（选择偏倚，见 C-012）。
 
   - id: C-011
     title: 相图数值边界依赖码本构造
@@ -46,6 +46,8 @@ conjectures:
     status: SUPPORTED
     project: degeneracy-phase-study
     registered_at: 2026-12-23
+    updated_at: 2026-12-23
+    result_note: 稳定性扩展（degeneracy codebook_stability，1044 图 K=4）：H-S1 种子间 spread<0.005（同方法内极稳）；H-S2 方法差>种子差（平衡分位 vs kmeans）——C-011 定量成立，方向明确（平衡分位保守、kmeans 乐观）；H-S3 REFUTED：LAM2 排名在 kmeans 下被 TRANS 反超（0.618<0.628），lambda2 最优仅在平衡分位下成立。
 
   - id: C-008
     title: 2 比特在单条边删除下存在弱信号
@@ -84,11 +86,11 @@ conjectures:
     statement: 静态解析可把物理主张绑定到证明模块，覆盖率 > 80%
     falsifier: 覆盖率 < 50%，或无法稳定定位主张边界
     if_true_product: 理论审计工具（复用 conformance-kit 回执模式）
-    status: PARTIALLY_SUPPORTED
+    status: PARTIALLY_REFUTED
     project: claim-proof-graph
     registered_at: 2026-12-22
     updated_at: 2026-12-23
-    result_note: 样本级 SUPPORTED（claim-proof-graph 15 主张覆盖率 0.8667>0.80；主张边界 CLAIM- 前缀可定位；悬空 0；单向边 warning 1）。全库静态解析仍 OPEN；覆盖率只衡量可追溯性不判真值。
+    result_note: 全量级拆分判定（claim-proof-graph extract_toe_claims 547,712 主张）：机制层 SUPPORTED（静态可追 100%，稳定锚点 file::name）；实证覆盖率 REFUTED（2,795/547,712=0.0051<0.50 证伪线，HOLLOW 99.28%）。样本级 0.8667 为选择偏倚（样本取自真实证明密集区）。绑定能力成立但全库证明体几乎全空心——>80% 的实证读法不成立。
 
   - id: C-004
     title: 拓扑层级由谱不变量决定
@@ -163,3 +165,18 @@ conjectures:
     result_note: C-6 加权 WMOM 单顶点丢失 K4=0.5524；C-6b 权重重采样消融后坍塌至 0.2885，信号主要来自固定权重标签而非拓扑鲁棒性。
     project: flow-topological-storage
     registered_at: 2026-12-22
+
+  - id: C-012
+    title: 样本级判定在全量口径下系统性高估（选择偏倚）
+    source_repo: research-os
+    source_path: conjectures/registry.yaml
+    source_note: C-002/C-003 同日全量化复现的失效模式
+    mechanism: 审计样本取自优质区（真实证明密集/维护良好子集）时，样本指标不能外推全库
+    relation_type: EMPIRICAL
+    statement: research-os 流水线的样本级 SUPPORTED 判定在全量口径下会发生数值下修或判定反转；下修幅度与样本抽样框的同质性正相关
+    falsifier: 连续 3 个新 S9 项目的样本级判定在全量化后维持同向且偏差 < 10%
+    if_true_product: 抽样框声明规范（S9 报告必须附样本抽样框与全量偏差区间）
+    status: SUPPORTED
+    project: research-os
+    registered_at: 2026-12-23
+    result_note: 两例同日复现：C-002 清偿率 50%->31.8%（下修但维持同向）；C-003 覆盖率 0.8667->0.0051（反转至 REFUTED）。degeneracy H-S3 亦有排名翻转（LAM2 领先仅在平衡分位码本下成立）。
