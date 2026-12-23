@@ -1,0 +1,45 @@
+# 观察项登记（append-only）
+
+观察项（OBS）是「已核实的结构/事实发现」，尚不是猜想（conjecture）也不带判定（SUPPORTED/REFUTED）。
+当观察项长出可证伪陈述时，升格为 `conjectures/registry.yaml` 条目。
+
+## 行格式
+
+```yaml
+- id: S10-OBS-01
+  ts: 2026-12-23T14:40:00+08:00
+  title: 空心定理债务的真实主体是全库模板指纹
+  source_repo: TOE-SYLVA
+  source_path: framework/hollow_generator_archaeology.md
+  facts:
+    hollow_total: 544130
+    files: 21950
+    density_clusters: [30, 26, 22, 20]
+    batch_named_files_in_git: 0
+  implication: 单点修复入口在模板/生成器层；CI 棘轮已挂
+  promotion_candidate: null
+```
+
+## 条目
+
+- id: S10-OBS-01
+  ts: 2026-12-23T14:40:00+08:00
+  title: 空心定理债务的真实主体是全库模板指纹，不是孤立批量文件
+  source_repo: TOE-SYLVA
+  source_path: framework/hollow_generator_archaeology.md
+  facts:
+    hollow_total: 544130
+    files: 21950
+    lean_files_scanned: 22327
+    density_clusters: {30: 4820, 26: 7845, 22: 2457, 20: 3181, 401: 1}
+    named_batch_SYLVA_Proven_in_git: 0
+    named_batch_manifest_count: 119831
+    template_signature: "theorem {slot} : True := trivial"
+    top_slots: [existence, fundamental, symmetry, hierarchical, convergence]
+  cross_checks:
+    hollow_guard_baseline: 544130
+    external_full_audit: 544173
+    toe_self_reported_trivial_rate: "99.52%"
+  implication: 生成器侧单点修复可行；逐条改写不可行；命名批量族已由 ci-slimming Phase2 移出索引
+  action_taken: CI hollow-ratchet job（存量只降不升）挂入 TOE-SYLVA PR #54
+  promotion_candidate: null

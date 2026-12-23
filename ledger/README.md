@@ -20,3 +20,7 @@
 - 失败决策同样登记；
 - 状态变更必须能追到一条台账记录；
 - 季度回顾统计 `REFUTED` / `NOT_VERIFIED` 数量，如实报数。
+
+## 观察项
+
+结构/事实发现登记于 `ledger/observations.yaml`（append-only）。观察项不带判定；长出可证伪陈述后升格为猜想。
