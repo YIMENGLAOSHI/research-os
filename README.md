@@ -1,5 +1,9 @@
 # research-os · 科研 + 产品流水线
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/research-os/commits/main) · **research-os 方法与执行线**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 > 把「挖理论 → 找局限 → 造猜想 → 做实验 → 立项目 → 出产品 → 回流」固化成可复用仓库流程。
 > 版本 v1.0 · 2026-12-22 · 第一个落地项目：[`flow-topological-storage`](https://github.com/YIMENGLAOSHI/flow-topological-storage)
 
