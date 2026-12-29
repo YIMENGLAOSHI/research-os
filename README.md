@@ -63,6 +63,11 @@ python3 tools/gen_index.py
   [`claim-proof-graph`](https://github.com/YIMENGLAOSHI/claim-proof-graph)（C-003）、
   [`degeneracy-phase-study`](https://github.com/YIMENGLAOSHI/degeneracy-phase-study)（C-010/C-011）。
 - 门户：`yimeng2026`（索引与关系规范）。
+- 执行载体（把本仓纪律固化成可复用工具与实例）：
+  [`agent-tool-audit`](https://github.com/YIMENGLAOSHI/agent-tool-audit) — S5/S6 判据规范与零依赖审计器：不可自证即视为未生效，无校准集不出「通过」；
+  [`scientific-typesetting-kit`](https://github.com/YIMENGLAOSHI/scientific-typesetting-kit) — S8 出版链路：图表公式编号一律由引擎生成，杜绝手写编号漂移；
+  [`ctdna-interpretability-audit`](https://github.com/YIMENGLAOSHI/ctdna-interpretability-audit) — 申报文本可复核化落地样例（74 项自检 / 失败 0）；
+  [`bigym2-perception-audit`](https://github.com/YIMENGLAOSHI/bigym2-perception-audit) — S6 零硬件验证实例：对 389 份第三方智能体策略做纯静态审计，结论与关键数字全部锁进 CI 断言。**该实例同时是「失败数据不删、失败报告要发」的样例**——原假设先被全量数据推翻，再因换对分层变量而成立，两次转折与一处正文数字笔误均如实写入 `FINDINGS.md`。
 
 ## 边界
 
