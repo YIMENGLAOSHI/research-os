@@ -62,6 +62,7 @@ python3 tools/gen_index.py
   [`axiom-debt-dashboard`](https://github.com/YIMENGLAOSHI/axiom-debt-dashboard)（C-002）、
   [`claim-proof-graph`](https://github.com/YIMENGLAOSHI/claim-proof-graph)（C-003）、
   [`degeneracy-phase-study`](https://github.com/YIMENGLAOSHI/degeneracy-phase-study)（C-010/C-011）。
+  [`garden-sand3d-adapter`](https://github.com/YIMENGLAOSHI/garden-sand3d-adapter) — 吞外部生成式工具的样板：零依赖解析 sand3d 的 `.usda` 产出并判可打印性（160 资产 / 1,735 网格），与既有审计器数值互检、判据互补。
 - 门户：`yimeng2026`（索引与关系规范）。
 - 执行载体（把本仓纪律固化成可复用工具与实例）：
   [`agent-tool-audit`](https://github.com/YIMENGLAOSHI/agent-tool-audit) — S5/S6 判据规范与零依赖审计器：不可自证即视为未生效，无校准集不出「通过」；
